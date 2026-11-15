@@ -81,7 +81,7 @@ Route::middleware('auth')->group(function () {
         //
         Route::prefix('packages')->as('packages.')->group(function () {
             Route::get('/', [PackageController::class, 'index'])->name('index');
-            Route::get('/list', [PackageController::class, 'list'])->name('list');
+            Route::get('/list', [PackageController::class, 'list'])->name('list')->withoutMiddleware(VerifyCsrfToken::class);
             Route::post('/', [PackageController::class, 'store'])->name('store')->withoutMiddleware(VerifyCsrfToken::class);
             Route::put('/{id}', [PackageController::class, 'update'])->name('update')->withoutMiddleware(VerifyCsrfToken::class);
             Route::delete('/{id}', [PackageController::class, 'destroy'])->name('destroy')->withoutMiddleware(VerifyCsrfToken::class);
