@@ -4,6 +4,7 @@
 /public/hot
 /public/storage
 /public/gallery
+/public/adminer.php
 /storage/*.key
 /storage/pail
 /vendor
