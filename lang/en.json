@@ -264,5 +264,18 @@
     "Yes": "Yes",
     "You are receiving this email because we received a password reset request for your account.": "You are receiving this email because we received a password reset request for your account.",
     "You're logged in!": "You're logged in!",
-    "Your email address is unverified.": "Your email address is unverified."
+    "Your email address is unverified.": "Your email address is unverified.",
+    "Visits Chart": "Visits Chart",
+    "Time Range": "Time Range",
+    "Bots Filter": "Bots Filter",
+    "Without Bots": "Without Bots",
+    "Include Bots": "Include Bots",
+    "Counting Mode": "Counting Mode",
+    "Total Visits": "Total Visits",
+    "Unique IPs (Daily)": "Unique IPs (Daily)",
+    "Visits": "Visits",
+    "Unique IPs": "Unique IPs",
+    "Line Chart": "Line",
+    "Bar Chart": "Bar",
+    "Apply": "Apply"
 }

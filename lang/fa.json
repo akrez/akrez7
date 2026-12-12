@@ -327,5 +327,18 @@
     ":name uuid": "شناسه جهانی :name",
     "Are you sure?": "آیا مطمئن هستید؟",
     "Reset": "ریست",
-    "Upload :name Attribute": "آپلود اطلاعات :name"
+    "Upload :name Attribute": "آپلود اطلاعات :name",
+    "Visits Chart": "نمودار بازدیدها",
+    "Time Range": "بازه زمانی",
+    "Bots Filter": "فیلتر بات‌ها",
+    "Without Bots": "بدون بات",
+    "Include Bots": "شامل بات‌ها",
+    "Counting Mode": "نوع شمارش",
+    "Total Visits": "کل بازدیدها",
+    "Unique IPs (Daily)": "کاربر یونیک (IP در روز)",
+    "Visits": "بازدید",
+    "Unique IPs": "IP یکتا",
+    "Line Chart": "خطی",
+    "Bar Chart": "ستونی",
+    "Apply": "اعمال"
 }
