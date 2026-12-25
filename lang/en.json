@@ -277,5 +277,7 @@
     "Unique IPs": "Unique IPs",
     "Line Chart": "Line",
     "Bar Chart": "Bar",
-    "Apply": "Apply"
+    "Apply": "Apply",
+    "Public View": "Public View",
+    "Private View": "Private View"
 }

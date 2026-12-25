@@ -60,11 +60,63 @@
             </button>
             <div class="collapse navbar-collapse" id="navbarSupportedContent2">
                 <ul class="navbar-nav me-auto mb-2 mb-md-0">
-                    <li class="nav-item">
-                        <a class="nav-link active" aria-current="page" target="_blank"
-                            href="{{ route('preview.show', ['blog_id' => app('ActiveBlog')->id()]) }}">
-                            {{ __('View') }}
+                    @php
+                        $activeBlogId = app('ActiveBlog')->id();
+                        $presentInfos = [];
+                        $domains = \App\Services\DomainService::new()->blogIdToDomains($activeBlogId)->getData('domains') ?? [];
+                        foreach ($domains as $domain) {
+                            $presentInfos[] = [
+                                'presenter' => \App\Enums\PresenterEnum::DOMAIN->value,
+                                'blog_id' => $activeBlogId,
+                                'domain' => $domain,
+                            ];
+                        }
+                        $presentInfos[] = [
+                            'presenter' => \App\Enums\PresenterEnum::FRONT->value,
+                            'blog_id' => $activeBlogId,
+                            'domain' => null,
+                        ];
+                        $presentInfos[] = [
+                            'presenter' => \App\Enums\PresenterEnum::PREVIEW->value,
+                            'blog_id' => $activeBlogId,
+                            'domain' => null,
+                        ];
+                        $presentService = \App\Services\PresentService::new();
+                    @endphp
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                            aria-expanded="false">
+                            {{ __('Blog') }}
                         </a>
+                        <ul class="dropdown-menu">
+                            @foreach ($presentInfos as $presentInfo)
+                                <li>
+                                    <a class="dropdown-item" target="_blank"
+                                        href="{{ $presentService->routeByPresentInfo($presentInfo, 'show') }}">
+                                        @if ($presentInfo['presenter'] === \App\Enums\PresenterEnum::DOMAIN->value)
+                                            {{ $presentInfo['domain'] }}
+                                        @elseif ($presentInfo['presenter'] === \App\Enums\PresenterEnum::FRONT->value)
+                                            {{ __('Public View') }}
+                                        @else
+                                            {{ __('Private View') }}
+                                        @endif
+                                    </a>
+                                </li>
+                            @endforeach
+                            <li>
+                                <hr class="dropdown-divider">
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="{{ route('payvoices.index') }}">
+                                    {{ __('Payvoices') }}
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="{{ route('payvoices.chart') }}">
+                                    {{ __('Visits Chart') }}
+                                </a>
+                            </li>
+                        </ul>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link active" aria-current="page"

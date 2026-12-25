@@ -3,13 +3,6 @@
 @section('header', __('Payvoices'))
 
 @section('content')
-    <div class="d-flex justify-content-end mb-3">
-        <a href="{{ route('payvoices.chart') }}" class="btn btn-primary">
-            <i class="bi bi-graph-up"></i>
-            {{ __('Visits Chart') }}
-        </a>
-    </div>
-
     {{ $paginator->links() }}
     <div class="row">
         <div class="col-md-12 table-responsive">
