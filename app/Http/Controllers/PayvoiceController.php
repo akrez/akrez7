@@ -24,15 +24,20 @@ class PayvoiceController extends Controller
             $request->get('page')
         );
 
-        $chartData = PayvoiceChartData::fromQuery($blogId, $request->query());
-        $chartResponse = $this->payvoiceService->getPayvoiceChart($chartData);
-
         $paginator = $response->getPaginator(route('payvoices.index'), 'payvoices');
-        $paginator?->appends($request->only(['range', 'hide_bots', 'unique_ip']));
 
         return view('payvoice.index', [
             'payvoices' => $response->getData('payvoices'),
             'paginator' => $paginator,
+        ]);
+    }
+
+    public function chart(Request $request)
+    {
+        $chartData = PayvoiceChartData::fromQuery($this->blogId(), $request->query());
+        $chartResponse = $this->payvoiceService->getPayvoiceChart($chartData);
+
+        return view('payvoice.chart', [
             'chart' => $chartResponse->getData('chart'),
         ]);
     }

@@ -53,6 +53,7 @@ Route::middleware('auth')->group(function () {
                 include 'present.php';
             });
         //
+        Route::get('payvoices/chart', [PayvoiceController::class, 'chart'])->name('payvoices.chart');
         Route::get('payvoices', [PayvoiceController::class, 'index'])->name('payvoices.index');
         //
         Route::get('galleries/index/{gallery_category}/{gallery_id}', [GalleryController::class, 'index'])->name('galleries.index');

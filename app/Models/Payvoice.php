@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 /**
  * Class Payvoice
@@ -22,6 +23,8 @@ use Carbon\Carbon;
  */
 class Payvoice extends Model
 {
+    use HasFactory;
+
     protected $table = 'payvoices';
 
     protected $casts = [
