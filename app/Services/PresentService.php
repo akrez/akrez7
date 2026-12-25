@@ -23,30 +23,32 @@ class PresentService
 
     public function getBlogIdByPresentInfo($userId, $presenter, $blogId, ?string $domain): ?int
     {
-        switch ($presenter) {
-            case PresenterEnum::DOMAIN->value:
-                if (empty($domain)) {
-                    return null;
-                }
+        if (PresenterEnum::DOMAIN->value === $presenter) {
+            if (empty($domain)) {
+                return null;
+            }
 
-                return DomainService::new()->domainToBlogId($domain)->getData('blog_id');
-            case PresenterEnum::PREVIEW->value:
-                if (empty($blogId)) {
-                    return null;
-                }
-                $blogModel = BlogService::new()->getUserBlog($userId, $blogId)->getData('blog');
-                if (empty($blogModel)) {
-                    return null;
-                }
-
-                return BlogService::new()->getBlogResource($blogModel)->getData('blog') ? $blogId : null;
-            default:
-                if (empty($blogId)) {
-                    return null;
-                }
-
-                return BlogService::new()->getApiResource($blogId)->getData('blog') ? $blogId : null;
+            return DomainService::new()->domainToBlogId($domain)->getData('blog_id');
         }
+
+        if (empty($blogId)) {
+            return null;
+        }
+
+        if (PresenterEnum::PREVIEW->value === $presenter) {
+            $blogModel = BlogService::new()->getUserBlog($userId, $blogId)->getData('blog');
+            if (empty($blogModel)) {
+                return null;
+            }
+
+            return BlogService::new()->getBlogResource($blogModel)->getData('blog') ? $blogId : null;
+        }
+
+        if (PresenterEnum::FRONT->value === $presenter) {
+            return BlogService::new()->getApiResource($blogId)->getData('blog') ? $blogId : null;
+        }
+
+        return null;
     }
 
     public function makePresentInfo($userId, $presenter, $blogId, ?string $domain): ?array
