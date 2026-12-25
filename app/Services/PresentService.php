@@ -21,30 +21,38 @@ class PresentService
         return app(self::class);
     }
 
+    public function getBlogIdByPresentInfo($userId, $presenter, $blogId, ?string $domain): ?int
+    {
+        switch ($presenter) {
+            case PresenterEnum::DOMAIN->value:
+                if (empty($domain)) {
+                    return null;
+                }
+
+                return DomainService::new()->domainToBlogId($domain)->getData('blog_id');
+            case PresenterEnum::PREVIEW->value:
+                if (empty($blogId)) {
+                    return null;
+                }
+                $blogModel = BlogService::new()->getUserBlog($userId, $blogId)->getData('blog');
+                if (empty($blogModel)) {
+                    return null;
+                }
+
+                return BlogService::new()->getBlogResource($blogModel)->getData('blog') ? $blogId : null;
+            default:
+                if (empty($blogId)) {
+                    return null;
+                }
+
+                return BlogService::new()->getApiResource($blogId)->getData('blog') ? $blogId : null;
+        }
+    }
+
     public function makePresentInfo($userId, $presenter, $blogId, ?string $domain): ?array
     {
-        if ($presenter === PresenterEnum::DOMAIN->value) {
-            if (empty($domain)) {
-                return null;
-            }
-            $blogId = DomainService::new()->domainToBlogId($domain)->getData('blog_id');
-        }
-
+        $blogId = $this->getBlogIdByPresentInfo($userId, $presenter, $blogId, $domain);
         if (empty($blogId)) {
-            return null;
-        }
-
-        if ($presenter === PresenterEnum::PREVIEW->value) {
-            $blogModel = BlogService::new()->getUserBlog($userId, $blogId)->getData('blog');
-            if (empty($blogModel)) {
-                return null;
-            }
-            $blog = BlogService::new()->getBlogResource($blogModel)->getData('blog');
-        } else {
-            $blog = BlogService::new()->getApiResource($blogId)->getData('blog');
-        }
-
-        if (empty($blog)) {
             return null;
         }
 
