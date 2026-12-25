@@ -12,6 +12,7 @@ use App\Models\TelegramBot;
 use App\Support\ApiResponse;
 use App\Support\TelegramApi;
 use App\Support\WebResponse;
+use Illuminate\Database\Eloquent\Builder;
 
 class TelegramBotService extends Service
 {
@@ -47,7 +48,7 @@ class TelegramBotService extends Service
             ->where('telegram_bot_status', TelegramBotStatusEnum::ACTIVE->value);
     }
 
-    protected function getLatestBaseQuery($blogId): \Illuminate\Database\Eloquent\Builder
+    protected function getLatestBaseQuery($blogId): Builder
     {
         return TelegramBot::query()
             ->where('blog_id', $blogId)

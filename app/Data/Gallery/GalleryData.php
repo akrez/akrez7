@@ -4,11 +4,8 @@ namespace App\Data\Gallery;
 
 use App\Data\Data;
 use App\Enums\GalleryCategoryEnum;
-use App\Models\Blog;
-use App\Models\Product;
 use App\Services\GalleryService;
 use Closure;
-use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Validation\Rule;
 
 abstract class GalleryData extends Data

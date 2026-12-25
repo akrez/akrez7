@@ -10,6 +10,7 @@ use App\Http\Resources\Product\ProductResource;
 use App\Models\Product;
 use App\Support\ApiResponse;
 use App\Support\WebResponse;
+use Illuminate\Database\Eloquent\Builder;
 
 class ProductService extends Service
 {
@@ -56,7 +57,7 @@ class ProductService extends Service
             ->where('product_status', ProductStatusEnum::ACTIVE->value);
     }
 
-    protected function getLatestBaseQuery($blogId): \Illuminate\Database\Eloquent\Builder
+    protected function getLatestBaseQuery($blogId): Builder
     {
         return Product::query()
             ->where('blog_id', $blogId)

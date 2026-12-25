@@ -10,6 +10,7 @@ use App\Models\Invoice;
 use App\Models\InvoiceDelivery;
 use App\Support\ApiResponse;
 use App\Support\WebResponse;
+use Illuminate\Database\Eloquent\Builder;
 
 class InvoiceDeliveryService extends Service
 {
@@ -39,7 +40,7 @@ class InvoiceDeliveryService extends Service
         ]);
     }
 
-    protected function getLatestBaseQuery($blogId): \Illuminate\Database\Eloquent\Builder
+    protected function getLatestBaseQuery($blogId): Builder
     {
         return InvoiceDelivery::query()
             ->where('blog_id', $blogId)

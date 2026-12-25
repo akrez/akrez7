@@ -8,6 +8,7 @@ use App\Http\Resources\ProductProperty\ProductPropertyResource;
 use App\Models\ProductProperty;
 use App\Support\ApiResponse;
 use App\Support\WebResponse;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
 
 class ProductPropertyService extends Service
@@ -57,7 +58,7 @@ class ProductPropertyService extends Service
         ]);
     }
 
-    protected function getLatestBaseQuery($blogId): \Illuminate\Database\Eloquent\Builder
+    protected function getLatestBaseQuery($blogId): Builder
     {
         return ProductProperty::query()
             ->where('blog_id', $blogId)

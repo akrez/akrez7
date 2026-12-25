@@ -10,6 +10,7 @@ use App\Http\Resources\Category\CategoryResource;
 use App\Models\Category;
 use App\Support\ApiResponse;
 use App\Support\WebResponse;
+use Illuminate\Database\Eloquent\Builder;
 
 class CategoryService extends Service
 {
@@ -45,7 +46,7 @@ class CategoryService extends Service
             ->where('category_status', CategoryStatusEnum::ACTIVE->value);
     }
 
-    protected function getLatestBaseQuery($blogId): \Illuminate\Database\Eloquent\Builder
+    protected function getLatestBaseQuery($blogId): Builder
     {
         return Category::query()
             ->where('blog_id', $blogId)

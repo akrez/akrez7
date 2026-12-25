@@ -10,6 +10,7 @@ use App\Http\Resources\Package\PackageResource;
 use App\Models\Package;
 use App\Support\ApiResponse;
 use App\Support\WebResponse;
+use Illuminate\Database\Eloquent\Builder;
 
 class PackageService extends Service
 {
@@ -45,7 +46,7 @@ class PackageService extends Service
             ->where('package_status', '!=', PackageStatusEnum::DEACTIVE->value);
     }
 
-    protected function getLatestBaseQuery($blogId): \Illuminate\Database\Eloquent\Builder
+    protected function getLatestBaseQuery($blogId): Builder
     {
         return Package::query()
             ->where('blog_id', $blogId)

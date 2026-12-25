@@ -7,6 +7,7 @@ use App\Http\Resources\InvoiceItem\InvoiceItemResource;
 use App\Models\InvoiceItem;
 use App\Support\ApiResponse;
 use App\Support\WebResponse;
+use Illuminate\Database\Eloquent\Builder;
 
 class InvoiceItemService extends Service
 {
@@ -36,7 +37,7 @@ class InvoiceItemService extends Service
         ]);
     }
 
-    protected function getLatestBaseQuery($blogId): \Illuminate\Database\Eloquent\Builder
+    protected function getLatestBaseQuery($blogId): Builder
     {
         return InvoiceItem::query()
             ->where('blog_id', $blogId)

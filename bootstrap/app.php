@@ -14,6 +14,7 @@ use Illuminate\Http\Exceptions\ThrottleRequestsException;
 use Illuminate\Http\Request;
 use Illuminate\Validation\UnauthorizedException;
 use Illuminate\Validation\ValidationException;
+use Symfony\Component\HttpKernel\Exception\HttpException;
 use Symfony\Component\HttpKernel\Exception\MethodNotAllowedHttpException;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
@@ -61,7 +62,7 @@ return Application::configure(basePath: dirname(__DIR__))
                     return $response->status(401)
                         ->toResponse($request);
                 }
-                if ($exception instanceof \Spatie\Permission\Exceptions\UnauthorizedException) {
+                if ($exception instanceof Spatie\Permission\Exceptions\UnauthorizedException) {
                     return $response->status(403)
                         ->toResponse($request);
                 }
@@ -79,7 +80,7 @@ return Application::configure(basePath: dirname(__DIR__))
                     return $response->status(429)
                         ->toResponse($request);
                 }
-                if ($exception instanceof Symfony\Component\HttpKernel\Exception\HttpException) {
+                if ($exception instanceof HttpException) {
                     return $response->status($exception->getStatusCode())
                         ->message(app()->isProduction() ? null : $exception->getMessage())
                         ->toResponse($request);

@@ -6,7 +6,7 @@ use App\Models\Payvoice;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Payvoice>
+ * @extends Factory<Payvoice>
  */
 class PayvoiceFactory extends Factory
 {

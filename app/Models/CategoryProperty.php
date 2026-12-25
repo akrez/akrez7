@@ -27,6 +27,7 @@ class CategoryProperty extends Model
         'category_id' => 'int',
         'filter_type' => CategoryPropertyTypeEnum::class,
     ];
+
     protected $fillable = [
         'blog_id',
         'category_id',

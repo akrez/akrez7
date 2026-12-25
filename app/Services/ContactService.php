@@ -9,6 +9,7 @@ use App\Http\Resources\Contact\ContactResource;
 use App\Models\Contact;
 use App\Support\ApiResponse;
 use App\Support\WebResponse;
+use Illuminate\Database\Eloquent\Builder;
 
 class ContactService extends Service
 {
@@ -48,7 +49,7 @@ class ContactService extends Service
             });
     }
 
-    protected function getLatestBaseQuery($blogId): \Illuminate\Database\Eloquent\Builder
+    protected function getLatestBaseQuery($blogId): Builder
     {
         return Contact::query()
             ->where('blog_id', $blogId)

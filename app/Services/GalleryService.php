@@ -14,7 +14,6 @@ use App\Support\ApiResponse;
 use App\Support\WebResponse;
 use Exception;
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Support\Facades\Storage;
 use Intervention\Image\Drivers\Gd\Driver;
 use Intervention\Image\Encoders\AutoEncoder;
@@ -56,7 +55,7 @@ class GalleryService extends Service
         ]);
     }
 
-    protected function getLatestBaseQuery($blogId): \Illuminate\Database\Eloquent\Builder
+    protected function getLatestBaseQuery($blogId): Builder
     {
         return Gallery::query()
             ->where('blog_id', $blogId)

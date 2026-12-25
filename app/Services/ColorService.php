@@ -9,6 +9,7 @@ use App\Http\Resources\Color\ColorResource;
 use App\Models\Color;
 use App\Support\ApiResponse;
 use App\Support\WebResponse;
+use Illuminate\Database\Eloquent\Builder;
 
 class ColorService extends Service
 {
@@ -38,7 +39,7 @@ class ColorService extends Service
         ]);
     }
 
-    protected function getLatestBaseQuery($blogId): \Illuminate\Database\Eloquent\Builder
+    protected function getLatestBaseQuery($blogId): Builder
     {
         return Color::query()
             ->where('blog_id', $blogId)

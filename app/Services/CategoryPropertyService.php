@@ -9,6 +9,7 @@ use App\Http\Resources\CategoryProperty\CategoryPropertyResource;
 use App\Models\CategoryProperty;
 use App\Support\ApiResponse;
 use App\Support\WebResponse;
+use Illuminate\Database\Eloquent\Builder;
 
 class CategoryPropertyService extends Service
 {
@@ -51,7 +52,7 @@ class CategoryPropertyService extends Service
         ]);
     }
 
-    protected function getLatestBaseQuery($blogId): \Illuminate\Database\Eloquent\Builder
+    protected function getLatestBaseQuery($blogId): Builder
     {
         return CategoryProperty::query()
             ->where('blog_id', $blogId)

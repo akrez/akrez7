@@ -8,6 +8,7 @@ use App\Http\Resources\ProductTag\ProductTagResource;
 use App\Models\ProductTag;
 use App\Support\ApiResponse;
 use App\Support\WebResponse;
+use Illuminate\Database\Eloquent\Builder;
 
 class ProductTagService extends Service
 {
@@ -49,7 +50,7 @@ class ProductTagService extends Service
         ]);
     }
 
-    protected function getLatestBaseQuery($blogId): \Illuminate\Database\Eloquent\Builder
+    protected function getLatestBaseQuery($blogId): Builder
     {
         return ProductTag::query()
             ->where('blog_id', $blogId)

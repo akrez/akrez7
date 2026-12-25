@@ -1,5 +1,7 @@
 <?php
 
+use App\Models\Model;
+
 return [
 
     /*
@@ -52,7 +54,7 @@ return [
         |
         */
 
-        'parent' => App\Models\Model::class,
+        'parent' => Model::class,
 
         /*
         |--------------------------------------------------------------------------

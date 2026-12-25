@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Support\ApiResponse;
+use Illuminate\Database\Eloquent\Builder;
 
 abstract class Service
 {
@@ -10,7 +11,7 @@ abstract class Service
 
     abstract public function getApiCollection(int $blogId): ApiResponse;
 
-    abstract protected function getLatestBaseQuery($blogId): \Illuminate\Database\Eloquent\Builder;
+    abstract protected function getLatestBaseQuery($blogId): Builder;
 
     protected function getLatestApiQuery($blogId)
     {
